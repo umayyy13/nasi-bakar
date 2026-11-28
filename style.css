@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f0dd9d;
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  color: #000000;
+}
+
+header {
+  background: #700909;
+  color: #ffffff;
+  text-align: center;
+  padding: 32px 20px;
+  border-radius: 16px;
+  max-width: 960px;
+  margin: 0 auto 28px;
+  box-shadow: 0 4px 15px rgba(27, 67, 50, 0.15);
+}
+
+header h1 {
+  font-family: 'Playwrite AU SA Guides', cursive;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  font-weight: 400;
+  margin-bottom: 6px;
+  color: #ffff49;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.card {
+  background: #0b3305;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-top: 5px solid #700909;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.card .price {
+  color: #f3f8f8;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.qty-btn {
+  background: #700909;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.qty-btn:hover {
+  background: #b91c1c;
+}
+
+.qty-val {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #334155;
+}
+
+.checkout-section {
+  background: #0b3305;;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  max-width: 600px;
+  margin: 0 auto;
+  border-top: 6px solid #700909;
+}
+
+.checkout-section h3 {
+  color: #ffffff;
+  margin-bottom: 14px;
+  font-size: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #1b4332;
+  background: #ffffff;
+}
+
+.total-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0fdf4;
+  border: 1px dashed #16a34a;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  margin: 18px 0;
+  color: #166534;
+}
+
+.btn-wa {
+  display: block;
+  width: 100%;
+  background: #700909;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(10, 139, 58, 0.3);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn-wa:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+}
+
+.finance-section {
+  background: #700909;
+  color: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  max-width: 600px;
+  margin: 28px auto 0;
+  border-top: 6px solid #0b3305;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.finance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.btn-refresh {
+  background: #4eb63a;
+  color: #ffffff;
+  border: 1px solid #9db6f0;
+  padding: 6px 12px;
+  border-radius: 8px; 
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.finance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: #0b3305;
+  padding: 14px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card img {
+  width: 100%;
+  height: 240px;          /* Tinggi lebih lega agar poster vertikal jelas terbaca */
+  object-fit: contain;     /* Menampilkan seluruh gambar tanpa terpotong */
+  border-radius: 10px;
+  display: block;
+  background-color: #0b3305; /* Latar lembut senada dengan poster jika ada ruang kosong di samping */
+}
+.stat-card span {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 20px;
+}
+
+.brand-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brand-logo {
+  display: block;
+  width: 90px;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 5px;
+}
+
+.brand-tagline {
+  margin: 40px;
+  font-size: 2.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.section-title {
+  margin: 0 0 16px 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: left;
+}
+.stat-card strong {
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.stat-card.profit {
+  background: #0b3305;
+  border: 1px solid #f0dd9d;
+}
+
+.stat-card.profit strong {
+  color: #ffff49;
+}

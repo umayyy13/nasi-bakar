@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Nasi Bakar</title>
+  
+  <!-- 1. Preconnect ke Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- 2. Muat Font Playwrite AU SA Guides dan Poppins (untuk teks biasa) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+SA+Guides:ital@0;1&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <!-- Klik area logo + tagline 3x untuk membuka panel laporan keuangan -->
+    <div id="brand-trigger" class="brand-trigger">
+      <img
+        id="brand-logo"
+        src="./img/logo-bekalkos.jpeg"
+        alt="BekalKos.id - Teman setia drama anak kos"
+        class="brand-logo"
+      >
+      <p class="brand-tagline">Teman setia drama anak kos</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Judul Pilihan Menu & Daftar Produk -->
+    <h2 class="section-title">Pilihan Menu</h2>
+    <div class="grid" id="product-list"></div>
+
+    <!-- Form Checkout -->
+    <div class="checkout-section">
+      <h3>Data Pemesanan</h3>
+      <div class="form-group">
+        <label for="nama">Nama Pemesan</label>
+        <input type="text" id="nama" placeholder="Masukkan nama kamu">
+      </div>
+      <div class="form-group">
+        <label for="Alamat">Alamat Pengiriman / Pengambilan</label>
+        <textarea id="Alamat" rows="3" placeholder="Contoh: Pedas sedang, antar ke Jl. Dago No. 10"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="catatan">Catatan</label>
+        <textarea id="catatan" rows="3" placeholder="Super pedas atau Sedang"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="bayar">Metode Pembayaran</label>
+        <textarea id="bayar" rows="3" placeholder="COD atau Transfer"></textarea>
+      </div>
+
+      <div class="total-box">
+        <span>Total Bayar:</span>
+        <strong>Rp<span id="grand-total">0</span></strong>
+      </div>
+
+      <button class="btn-wa" id="btn-kirim" onclick="sendToWA()">📲 Kirim Pesanan via WhatsApp</button>
+    </div>
+
+    <!-- Panel Rekap Keuangan (Tersembunyi untuk pembeli, klik logo 3x untuk buka) -->
+    <div class="finance-section" id="finance-panel" style="display: none;">
+      <div class="finance-header">
+        <h3>📊 Laporan Keuangan Hari Ini</h3>
+        <button class="btn-refresh" onclick="loadFinanceToday()">🔄 Refresh</button>
+      </div>
+      <div class="finance-grid">
+        <div class="stat-card">
+          <span>Pesanan Masuk</span>
+          <strong id="stat-transaksi">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Total Omzet</span>
+          <strong id="stat-omzet">Rp0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Total Modal</span>
+          <strong id="stat-modal">Rp0</strong>
+        </div>
+        <div class="stat-card profit">
+          <span>Keuntungan Bersih</span>
+          <strong id="stat-untung">Rp0</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
