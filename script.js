@@ -8,7 +8,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxxZe532-lUZkP2VK5yE
 const products = [
   { id: 1, name: "Paket Awal Bulan", price: 15000, cost: 12000, img: "./img/awal.jpeg" },
   { id: 2, name: "Paket Akhir Bulan", price: 12000, cost: 10000, img: "./img/akhir.jpeg" },
-{ id: 3, name: "Porsi Normal", price: 10000, cost: 8000, img: "./img/Normal.jpeg" }
+  { id: 3, name: "Porsi Normal", price: 10000, cost: 8000, img: "./img/Normal.jpeg" }
 ];
 
 let cart = {};
@@ -55,10 +55,16 @@ function calculateTotal() {
 }
 
 async function sendToWA() {
-  const nama = document.getElementById("nama").value.trim();
-  const Alamat = document.getElementById("Alamat").value.trim();
-  const catatan = document.getElementById("catatan").value.trim();
-  const bayar = document.getElementById("bayar").value.trim();
+  const namaEl = document.getElementById("nama");
+  const alamatEl = document.getElementById("Alamat");
+  const catatanEl = document.getElementById("catatan");
+  const bayarEl = document.getElementById("bayar");
+
+  const nama = namaEl ? namaEl.value.trim() : "";
+  const Alamat = alamatEl ? alamatEl.value.trim() : "";
+  const catatan = catatanEl ? catatanEl.value.trim() : "";
+  const bayar = bayarEl ? bayarEl.value.trim() : "";
+
   const btnKirim = document.getElementById("btn-kirim");
 
   let itemsText = "";
@@ -84,10 +90,6 @@ async function sendToWA() {
     alert("Silakan isi nama kamu terlebih dahulu.");
     return;
   }
-  if (!bayar) {
-    alert("Silakan isi metode pembayaran");
-    return;
-  }
 
   const totalUntung = totalOmzet - totalModal;
 
@@ -107,7 +109,7 @@ async function sendToWA() {
           omzet: totalOmzet,
           modal: totalModal,
           keuntungan: totalUntung,
-          bayar: bayar,
+          bayar: bayar || "-",
           alamat: Alamat || "-",
           catatan: catatan || "-"
         })
@@ -132,8 +134,8 @@ async function sendToWA() {
   text += `\n*Total: Rp${totalOmzet.toLocaleString('id-ID')}*\n\n`;
   text += `*Nama:* ${nama}\n`;
   text += `*Alamat/pengambilan:* ${Alamat || '-'}\n`;
-  text += `*Catatan:* ${catatan || '-'}\n`;
-  text += `*Metode pembayaran:* ${bayar || '-'}\n`;
+  if (catatan) text += `*Catatan:* ${catatan}\n`;
+  if (bayar) text += `*Metode pembayaran:* ${bayar}\n`;
 
   const encodedText = encodeURIComponent(text);
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodedText}`;
