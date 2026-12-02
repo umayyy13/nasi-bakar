@@ -25,9 +25,9 @@ function renderProducts() {
         <p class="price">Rp${p.price.toLocaleString('id-ID')}</p>
       </div>
       <div class="qty-control">
-        <button class="qty-btn" onclick="updateQty(${p.id}, -1)">-</button>
+        <button type="button" class="qty-btn" onclick="updateQty(${p.id}, -1)">-</button>
         <span class="qty-val" id="qty-${p.id}">0</span>
-        <button class="qty-btn" onclick="updateQty(${p.id}, 1)">+</button>
+        <button type="button" class="qty-btn" onclick="updateQty(${p.id}, 1)">+</button>
       </div>
     </div>
   `).join('');
@@ -54,16 +54,60 @@ function calculateTotal() {
   if (grandTotalEl) grandTotalEl.innerText = total.toLocaleString('id-ID');
 }
 
+function populatePickupDates() {
+  const selectEl = document.getElementById("jadwal-ambil");
+  if (!selectEl) return;
+
+  // 1 = Senin, 2 = Selasa, 4 = Kamis
+  const targetDays = [1, 2, 4];
+  const dayNames = {
+    1: "Senin",
+    2: "Selasa",
+    4: "Kamis"
+  };
+
+  const now = new Date();
+  const wibDateStr = now.toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+  const [y, m, d] = wibDateStr.split("-").map(Number);
+  const baseDate = new Date(y, m - 1, d);
+
+  const options = [];
+
+  targetDays.forEach(targetDay => {
+    const currentDay = baseDate.getDay();
+    let diff = (targetDay - currentDay + 7) % 7;
+    if (diff === 0) diff = 7;
+
+    const pickupDate = new Date(baseDate);
+    pickupDate.setDate(baseDate.getDate() + diff);
+
+    const formattedDate = pickupDate.toLocaleDateString("id-ID", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    });
+
+    options.push({
+      dateObj: pickupDate,
+      label: `${dayNames[targetDay]}, ${formattedDate}`
+    });
+  });
+
+  options.sort((a, b) => a.dateObj - b.dateObj);
+
+  selectEl.innerHTML = options
+    .map(opt => `<option value="${opt.label}">${opt.label}</option>`)
+    .join("");
+}
+
 async function sendToWA() {
   const namaEl = document.getElementById("nama");
   const alamatEl = document.getElementById("Alamat");
-  const catatanEl = document.getElementById("catatan");
-  const bayarEl = document.getElementById("bayar");
+  const jadwalEl = document.getElementById("jadwal-ambil");
 
   const nama = namaEl ? namaEl.value.trim() : "";
   const Alamat = alamatEl ? alamatEl.value.trim() : "";
-  const catatan = catatanEl ? catatanEl.value.trim() : "";
-  const bayar = bayarEl ? bayarEl.value.trim() : "";
+  const jadwalAmbil = jadwalEl ? jadwalEl.value : "-";
 
   const btnKirim = document.getElementById("btn-kirim");
 
@@ -102,6 +146,7 @@ async function sendToWA() {
     try {
       await fetch(SCRIPT_URL, {
         method: "POST",
+        mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           nama: nama,
@@ -109,15 +154,14 @@ async function sendToWA() {
           omzet: totalOmzet,
           modal: totalModal,
           keuntungan: totalUntung,
-          bayar: bayar || "-",
           alamat: Alamat || "-",
-          catatan: catatan || "-"
+          jadwal_ambil: jadwalAmbil
         })
       });
 
       const panel = document.getElementById("finance-panel");
       if (panel && panel.style.display !== "none") {
-        loadFinanceToday();
+        setTimeout(loadFinanceToday, 1200);
       }
     } catch (err) {
       console.error("Gagal mencatat keuangan:", err);
@@ -134,8 +178,7 @@ async function sendToWA() {
   text += `\n*Total: Rp${totalOmzet.toLocaleString('id-ID')}*\n\n`;
   text += `*Nama:* ${nama}\n`;
   text += `*Alamat/pengambilan:* ${Alamat || '-'}\n`;
-  if (catatan) text += `*Catatan:* ${catatan}\n`;
-  if (bayar) text += `*Metode pembayaran:* ${bayar}\n`;
+  text += `*Jadwal pengambilan:* ${jadwalAmbil}\n`;
 
   const encodedText = encodeURIComponent(text);
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodedText}`;
@@ -143,20 +186,31 @@ async function sendToWA() {
   window.open(waUrl, '_blank');
 }
 
-async function loadFinanceToday() {
+function loadFinanceToday() {
   if (!SCRIPT_URL || SCRIPT_URL === "TEMPEL_WEB_APP_URL_DI_SINI") return;
 
-  try {
-    const res = await fetch(SCRIPT_URL);
-    const data = await res.json();
+  const callbackName = "handleFinanceData_" + Date.now();
+  const scriptEl = document.createElement("script");
 
+  window[callbackName] = function (data) {
     document.getElementById("stat-transaksi").innerText = `${data.transaksi || 0} Pesanan`;
     document.getElementById("stat-omzet").innerText = `Rp${Number(data.omzet || 0).toLocaleString('id-ID')}`;
     document.getElementById("stat-modal").innerText = `Rp${Number(data.modal || 0).toLocaleString('id-ID')}`;
     document.getElementById("stat-untung").innerText = `Rp${Number(data.untung || 0).toLocaleString('id-ID')}`;
-  } catch (err) {
-    console.error("Gagal memuat laporan hari ini:", err);
-  }
+
+    delete window[callbackName];
+    scriptEl.remove();
+  };
+
+  scriptEl.onerror = function () {
+    console.error("Gagal memuat laporan hari ini.");
+    delete window[callbackName];
+    scriptEl.remove();
+  };
+
+  const separator = SCRIPT_URL.includes("?") ? "&" : "?";
+  scriptEl.src = `${SCRIPT_URL}${separator}callback=${callbackName}`;
+  document.body.appendChild(scriptEl);
 }
 
 function showFinancePanel() {
@@ -182,3 +236,4 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
 }
 
 renderProducts();
+populatePickupDates();
