@@ -100,12 +100,25 @@ function populatePickupDates() {
     .join("");
 }
 
+function normalizeWaNumber(rawPhone) {
+  let cleaned = String(rawPhone || "").replace(/\D/g, "");
+  if (!cleaned) return "";
+  if (cleaned.startsWith("0")) {
+    cleaned = "62" + cleaned.slice(1);
+  } else if (cleaned.startsWith("8")) {
+    cleaned = "62" + cleaned;
+  }
+  return cleaned;
+}
+
 async function sendToWA() {
   const namaEl = document.getElementById("nama");
+  const waEl = document.getElementById("wa-pembeli");
   const alamatEl = document.getElementById("Alamat");
   const jadwalEl = document.getElementById("jadwal-ambil");
 
   const nama = namaEl ? namaEl.value.trim() : "";
+  const waPembeli = waEl ? normalizeWaNumber(waEl.value.trim()) : "";
   const Alamat = alamatEl ? alamatEl.value.trim() : "";
   const jadwalAmbil = jadwalEl ? jadwalEl.value : "-";
 
@@ -134,6 +147,10 @@ async function sendToWA() {
     alert("Silakan isi nama kamu terlebih dahulu.");
     return;
   }
+  if (!waPembeli) {
+    alert("Silakan isi nomor WhatsApp aktif terlebih dahulu.");
+    return;
+  }
 
   const totalUntung = totalOmzet - totalModal;
 
@@ -150,6 +167,7 @@ async function sendToWA() {
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           nama: nama,
+          wa_pembeli: waPembeli,
           pesanan: itemsText.trim(),
           omzet: totalOmzet,
           modal: totalModal,
@@ -177,6 +195,7 @@ async function sendToWA() {
   text += itemsText;
   text += `\n*Total: Rp${totalOmzet.toLocaleString('id-ID')}*\n\n`;
   text += `*Nama:* ${nama}\n`;
+  text += `*No. WA:* ${waPembeli}\n`;
   text += `*Alamat/pengambilan:* ${Alamat || '-'}\n`;
   text += `*Jadwal pengambilan:* ${jadwalAmbil}\n`;
 
